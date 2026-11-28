@@ -1,52 +1,76 @@
-(function(){
-  if(document.getElementById("fire-stz-widget")) return;
-  const root=document.createElement("div");
-  root.id="fire-stz-widget";
-  root.innerHTML=`
+(() => {
+  if (document.getElementById("fire-stz-widget")) return;
+  const root = document.createElement("div");
+  root.id = "fire-stz-widget";
+  root.innerHTML = `
   <style>
-  #fire-stz-widget{all:initial;position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:Arial,sans-serif}
+  #fire-stz-widget{position:fixed;z-index:2147483647;right:14px;top:110px;width:250px;color:#fff;font:13px Arial,sans-serif}
   #fire-stz-widget *{box-sizing:border-box}
-  #fstz-float{position:fixed;right:18px;top:34%;width:82px;text-align:center;pointer-events:auto;cursor:pointer;user-select:none}
-  #fstz-logo{width:72px;height:72px;border-radius:50%;overflow:hidden;margin:auto;border:2px solid #08bfff;box-shadow:0 0 10px #00bfff,0 0 22px #00bfff99,0 0 25px #ff294c66;animation:fstzGlow 2.2s infinite}
-  #fstz-logo img{width:100%;height:100%;object-fit:cover;display:block}
-  #fstz-tag{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:20px;background:#090d17ed;border:1px solid #00bfff;color:#f5fbff;font-size:11px;font-weight:900;letter-spacing:.7px;box-shadow:0 0 12px #00bfff55}
-  @keyframes fstzGlow{0%,100%{box-shadow:0 0 9px #00bfff,0 0 20px #00bfff77}50%{box-shadow:0 0 14px #ff3157,0 0 28px #00bfff99}}
-  #fstz-panel{display:none;position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(88vw,390px);padding:0;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,#0b1423f7,#080a12f7);border:1px solid #00bfff99;box-shadow:0 0 34px #00aaff55,0 0 12px #ff315744;pointer-events:auto;color:#eef8ff}
-  #fstz-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:linear-gradient(100deg,#0b2033,#15101c);border-bottom:1px solid #ffffff13}
-  #fstz-head img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid #00c8ff;box-shadow:0 0 14px #00c8ff77}
-  #fstz-brand{font-size:18px;font-weight:900;letter-spacing:1px}
-  #fstz-sub{font-size:9px;letter-spacing:2px;color:#8ca9bd;margin-top:4px}
-  #fstz-close{margin-left:auto;background:transparent;border:0;color:#b9cddd;font-size:25px;cursor:pointer}
-  #fstz-content{padding:18px}
-  #fstz-state{font-size:19px;font-weight:900;letter-spacing:4px;text-align:center;color:#f4e8ec;text-shadow:0 0 12px #ff3157}
-  #fstz-track{height:6px;background:#202b3b;border-radius:10px;margin:22px 4px 15px;overflow:hidden}
-  #fstz-bar{height:100%;width:0;background:linear-gradient(90deg,#00bfff 0%,#1d6fff 48%,#ff3157 100%);box-shadow:0 0 14px #00bfff}
-  #fstz-signal{min-height:26px;text-align:center;font-size:18px;font-weight:900;letter-spacing:2px}
-  #fstz-note{margin-top:13px;text-align:center;font-size:10px;line-height:1.5;color:#9db1c2}
-  #fstz-scanbtn{display:block;width:100%;margin-top:15px;padding:12px;border:0;border-radius:11px;background:linear-gradient(90deg,#00bfff,#176bff);color:#00111b;font-weight:900;letter-spacing:.6px}
-  #fstz-shade{display:none;position:fixed;inset:0;background:#02061166;pointer-events:auto}
+  #fire-stz-widget .panel{background:linear-gradient(145deg,#090d16,#151b2b);border:1px solid #168cff;border-radius:16px;box-shadow:0 0 18px #087dff66,0 12px 35px #000b;overflow:hidden}
+  #fire-stz-widget .head{display:flex;align-items:center;gap:9px;padding:10px;border-bottom:1px solid #26354c}
+  #fire-stz-widget .logo{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1a8dff,#07162b 70%);border:2px solid #65bdff;box-shadow:0 0 12px #168cff;cursor:pointer;font-weight:900;font-size:12px}
+  #fire-stz-widget .brand{font-weight:900;letter-spacing:1px;color:#8bcaff}
+  #fire-stz-widget .sub{font-size:9px;color:#aab7c9;margin-top:3px}
+  #fire-stz-widget .body{padding:12px}
+  #fire-stz-widget .status{text-align:center;color:#aebbd0;font-size:11px;min-height:18px}
+  #fire-stz-widget .signal{text-align:center;font-size:28px;font-weight:900;letter-spacing:2px;margin:8px 0;color:#fff}
+  #fire-stz-widget .signal.up{color:#35e69b;text-shadow:0 0 12px #13d98a}
+  #fire-stz-widget .signal.down{color:#ff5268;text-shadow:0 0 12px #ff2948}
+  #fire-stz-widget .bar{height:5px;background:#202d40;border-radius:8px;overflow:hidden;margin:10px 0}
+  #fire-stz-widget .fill{height:100%;width:0;background:linear-gradient(90deg,#168cff,#48e0ff);transition:width 3s linear}
+  #fire-stz-widget .hint{font-size:10px;line-height:1.45;color:#c1cede;text-align:center}
+  #fire-stz-widget .warn{font-size:9px;color:#ffcf72;text-align:center;margin-top:8px}
+  #fire-stz-widget .history{border-top:1px solid #26354c;margin-top:11px;padding-top:8px}
+  #fire-stz-widget .history b{color:#8bcaff;font-size:10px}
+  #fire-stz-widget .items{max-height:72px;overflow:auto;font-size:10px;color:#c2ccda;margin-top:5px}
+  #fire-stz-widget .item{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #ffffff0c}
+  #fire-stz-widget .close{margin-left:auto;background:none;border:0;color:#8fa2ba;font-size:18px;cursor:pointer}
+  #fire-stz-widget .scan{animation:stzPulse .7s infinite alternate}
+  @keyframes stzPulse{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
   </style>
-  <div id="fstz-shade"></div>
-  <div id="fstz-float" title="Tap FIRE STZ to open scanner"><div id="fstz-logo"><img src="https://fire-stz.vercel.app/logo.jpg" alt="STZ Salman Trading Zone"></div><div id="fstz-tag">FIRE STZ</div></div>
-  <div id="fstz-panel">
-   <div id="fstz-head"><img src="https://fire-stz.vercel.app/logo.jpg" alt="STZ logo"><div><div id="fstz-brand">FIRE STZ</div><div id="fstz-sub">SALMAN TRADING ZONE</div></div><button id="fstz-close">×</button></div>
-   <div id="fstz-content"><div id="fstz-state">READY TO SCAN</div><div id="fstz-track"><div id="fstz-bar"></div></div><div id="fstz-signal">TAP SCAN TO START</div><div id="fstz-note">Visual demo only. Random UP/DOWN/WAIT is not market analysis and does not place trades.</div><button id="fstz-scanbtn">START SCANNING</button></div>
+  <div class="panel">
+    <div class="head">
+      <div class="logo" id="stz-start" title="Start 3-second demo scan">STZ</div>
+      <div><div class="brand">FIRE STZ</div><div class="sub">STZ SALMAN TRADING ZONE</div></div>
+      <button class="close" id="stz-close" title="Close">×</button>
+    </div>
+    <div class="body">
+      <div class="status" id="stz-status">Tap the logo to start</div>
+      <div class="bar"><div class="fill" id="stz-fill"></div></div>
+      <div class="signal" id="stz-signal">READY</div>
+      <div class="hint" id="stz-hint">3-second demo animation. No live candle data is read.</div>
+      <div class="warn">DEMO SIGNAL ONLY • NOT MARKET ANALYSIS</div>
+      <div class="history"><b>RECENT SIGNALS</b><div class="items" id="stz-history">No signals yet</div></div>
+    </div>
   </div>`;
   document.documentElement.appendChild(root);
-  const $=id=>root.querySelector("#"+id);
-  let active=false,raf=0,timeout=0;
-  function close(){active=false;cancelAnimationFrame(raf);clearTimeout(timeout);$("fstz-panel").style.display="none";$("fstz-shade").style.display="none";$("fstz-bar").style.width="0%"}
-  function open(){ $("fstz-panel").style.display="block";$("fstz-shade").style.display="block";$("fstz-state").textContent="READY TO SCAN";$("fstz-signal").textContent="TAP SCAN TO START";$("fstz-signal").style.color="#d8e9f5"}
-  function scan(){
-    if(active)return;active=true;$("fstz-state").textContent="SCANNING";$("fstz-signal").textContent="ANALYZING…";$("fstz-bar").style.width="0%";
-    const start=performance.now(),duration=3600;
-    function frame(now){if(!active)return;const p=Math.min(1,(now-start)/duration);$("fstz-bar").style.width=(p*100)+"%";
-      if(p<1){raf=requestAnimationFrame(frame);return}
-      const outcomes=["UP SIGNAL","DOWN SIGNAL","WAIT"];const v=outcomes[Math.floor(Math.random()*outcomes.length)];
-      $("fstz-state").textContent="SCAN COMPLETE";$("fstz-signal").textContent=v;$("fstz-signal").style.color=v==="UP SIGNAL"?"#00e6a0":v==="DOWN SIGNAL"?"#ff526c":"#ffd36b";
-      $("fstz-note").textContent="Random demo output only — this does not read live Quotex candles, predict prices, or execute trades.";
-      active=false;timeout=setTimeout(()=>{if($("fstz-panel").style.display==="block"){$("fstz-state").textContent="READY TO SCAN";$("fstz-bar").style.width="0%"}},3500);
-    } raf=requestAnimationFrame(frame);
-  }
-  $("fstz-float").onclick=open;$("fstz-scanbtn").onclick=scan;$("fstz-close").onclick=close;$("fstz-shade").onclick=close;
+
+  const $ = id => root.querySelector("#" + id);
+  let busy = false, history = [];
+  $("stz-close").onclick = () => root.remove();
+  $("stz-start").onclick = () => {
+    if (busy) return;
+    busy = true;
+    $("stz-status").textContent = "Scanning demo animation…";
+    $("stz-signal").textContent = "SCANNING";
+    $("stz-signal").className = "signal scan";
+    $("stz-hint").textContent = "Please wait 3 seconds…";
+    $("stz-fill").style.transition = "none";
+    $("stz-fill").style.width = "0";
+    void $("stz-fill").offsetWidth;
+    $("stz-fill").style.transition = "width 3s linear";
+    $("stz-fill").style.width = "100%";
+    setTimeout(() => {
+      const direction = Math.random() < 0.5 ? "UP" : "DOWN";
+      const stamp = new Date().toLocaleTimeString();
+      history.unshift({direction, stamp});
+      history = history.slice(0, 8);
+      $("stz-signal").textContent = direction;
+      $("stz-signal").className = "signal " + direction.toLowerCase();
+      $("stz-status").textContent = "Demo signal generated";
+      $("stz-hint").textContent = "If you decide to trade, manually choose " + direction + " in Quotex. This overlay will not click or place trades.";
+      $("stz-history").innerHTML = history.map(x => `<div class="item"><span>${x.stamp}</span><b style="color:${x.direction==="UP"?"#35e69b":"#ff5268"}">${x.direction}</b></div>`).join("");
+      busy = false;
+    }, 3000);
+  };
 })();
