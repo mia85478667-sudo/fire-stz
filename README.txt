@@ -1,1 +1,7 @@
-Replace index.html, vercel.json and public/overlay.js in your GitHub repo, then redeploy Vercel. The bookmarklet URL is in BOOKMARKLET.txt. The displayed UP/DOWN/WAIT is random demo output only, not live analysis and it does not place trades.
+FIRE STZ Logo Overlay v3
+1. Replace the existing public/overlay.js with this public/overlay.js.
+2. Upload public/logo.jpg into the same public folder.
+3. Commit changes and wait for Vercel redeploy.
+4. Update bookmark URL to the v=3 code in BOOKMARKLET.txt.
+The overlay uses your supplied STZ SALMAN TRADING ZONE logo and a blue/red neon panel.
+UP/DOWN/WAIT output is random demo only, not live market analysis. No trade execution.
