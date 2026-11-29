@@ -30,7 +30,7 @@
   <div id="fstz-float" title="Tap FIRE STZ to open scanner"><div id="fstz-logo"><img src="https://fire-stz.vercel.app/logo.jpg" alt="STZ Salman Trading Zone"></div><div id="fstz-tag">FIRE STZ</div></div>
   <div id="fstz-panel">
    <div id="fstz-head"><img src="https://fire-stz.vercel.app/logo.jpg" alt="STZ logo"><div><div id="fstz-brand">FIRE STZ</div><div id="fstz-sub">SALMAN TRADING ZONE</div></div><button id="fstz-close">×</button></div>
-   <div id="fstz-content"><div id="fstz-state">READY TO SCAN</div><div id="fstz-track"><div id="fstz-bar"></div></div><div id="fstz-signal">TAP SCAN TO START</div><div id="fstz-note">Visual demo only. Random UP/DOWN is real market analysis and does not place trades.</div><button id="fstz-scanbtn">START SCANNING</button></div>
+   <div id="fstz-content"><div id="fstz-state">READY TO SCAN</div><div id="fstz-track"><div id="fstz-bar"></div></div><div id="fstz-signal">TAP SCAN TO START</div><div id="fstz-note">Visual demo only. Random UP/DOWN/WAIT is not market analysis and does not place trades.</div><button id="fstz-scanbtn">START SCANNING</button></div>
   </div>`;
   document.documentElement.appendChild(root);
   const $=id=>root.querySelector("#"+id);
@@ -42,7 +42,7 @@
     const start=performance.now(),duration=3600;
     function frame(now){if(!active)return;const p=Math.min(1,(now-start)/duration);$("fstz-bar").style.width=(p*100)+"%";
       if(p<1){raf=requestAnimationFrame(frame);return}
-      const outcomes=["UP SIGNAL","DOWN SIGNAL"];const v=outcomes[Math.floor(Math.random()*outcomes.length)];
+      const outcomes=["UP SIGNAL","DOWN SIGNAL","WAIT"];const v=outcomes[Math.floor(Math.random()*outcomes.length)];
       $("fstz-state").textContent="SCAN COMPLETE";$("fstz-signal").textContent=v;$("fstz-signal").style.color=v==="UP SIGNAL"?"#00e6a0":v==="DOWN SIGNAL"?"#ff526c":"#ffd36b";
       $("fstz-note").textContent="Random demo output only — this does not read live Quotex candles, predict prices, or execute trades.";
       active=false;timeout=setTimeout(()=>{if($("fstz-panel").style.display==="block"){$("fstz-state").textContent="READY TO SCAN";$("fstz-bar").style.width="0%"}},3500);

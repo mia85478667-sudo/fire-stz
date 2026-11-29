@@ -1,19 +1,28 @@
-# FIRE STZ — Manual-confirmation overlay (v6)
+# FIRE QX — Vercel static loader
 
-## What it does
-- Floating FIRE STZ panel with animated logo.
-- Tap the logo for a 3-second animation.
-- Displays a clearly labeled DEMO UP/DOWN result and keeps recent demo signals.
-- It does NOT read Quotex candles, predict the market, click Quotex controls, or place trades.
+## Deploy to GitHub + Vercel
+1. Extract this ZIP.
+2. Create a GitHub repository and upload `index.html` and `loader.js` to its root.
+3. In Vercel, choose **Add New → Project**, import that GitHub repository, and deploy.
+4. Confirm the deployed URL `https://YOUR-PROJECT.vercel.app/loader.js` opens and displays JavaScript text.
 
-The UP/DOWN result is random for interface testing only. Do not use it to make trading decisions.
+## Android Chrome bookmarklet
+Create a bookmark, then edit its URL. Replace `YOUR-PROJECT.vercel.app` with your real Vercel hostname:
 
-## Deploy on Vercel
-1. Upload `public/overlay.js` to your existing GitHub repo, keeping the `public` folder.
-2. Make sure Vercel serves it at `/overlay.js` (if your project uses a `public` folder, it should).
-3. Replace `YOUR-VERCEL-DOMAIN` in `BOOKMARKLET.txt` with your deployed domain, e.g. `fire-stz.vercel.app`.
-4. Open Quotex, create a browser bookmark, and paste the complete bookmarklet as its URL.
-5. Tap the bookmark to load the panel. Then tap the STZ logo to run the 3-second demo animation.
+```javascript
+javascript:(d=>{d.getElementById('fireqx-root')?.remove();let s=d.createElement('script');s.src='https://YOUR-PROJECT.vercel.app/loader.js?'+Date.now();d.head.append(s)})(document)
+```
 
-## Safety
-This is only a visual demo. Manually verify any market information independently. It does not automate trades.
+If the bookmarklet is rejected when pasted into the address field, save it as a bookmark first and edit the bookmark URL.
+
+## What this project does
+- Injects a draggable FIRE QX floating logo and dark overlay.
+- Opens a compact market-lab panel.
+- Displays `NO VERIFIED DATA` rather than fabricated indicators.
+
+## Important limitation
+This package does **not** connect to Quotex's OTC feed. It does not read broker candles, calculate live indicators, or provide UP/DOWN betting directions. A real data integration requires a documented, authorized candle-data source and validation against the exact OTC instrument. The overlay intentionally does not invent data.
+
+## Files
+- `index.html` — simple deployment landing page.
+- `loader.js` — bookmarklet-loaded overlay.
